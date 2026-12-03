@@ -260,7 +260,7 @@ tr.open .caret{transform:rotate(90deg)}
       <div class="top-ctl">
         <label class="pill"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><select id="selCarga" disabled aria-label="Carga"><option>—</option></select></label>
         <div class="ms" id="resWrap" hidden><button type="button" class="btn" id="btnRes" aria-haspopup="true" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>Resumos para e-mail</button>
-          <div class="mspop" id="resPop" hidden style="right:0;left:auto;min-width:340px;max-height:min(760px,85vh)">
+          <div class="mspop" id="resPop" hidden style="right:0;left:auto;min-width:340px;max-height:min(900px,88vh)">
             <div class="none" style="color:var(--ink);font-weight:700;padding-bottom:0">Comercial · imagem PNG</div>
             <div class="none" style="padding-top:2px">Saldo disponível branco + tratado · Bags 5 MI · produção própria + terceiros (revenda) · reserva de plantio descontada · carga selecionada</div>
             <button type="button" class="btn" data-u="bags" data-m="com" style="justify-content:flex-start">Baixar em bags</button>
@@ -273,6 +273,9 @@ tr.open .caret{transform:rotate(90deg)}
             <div class="none" style="padding-top:2px" id="resTercDesc">Saldo dos lotes adquiridos de terceiros · revenda (branco + tratado) e multiplicação · segue o filtro Embalagem · carga selecionada</div>
             <button type="button" class="btn" data-u="bags" data-m="terc" style="justify-content:flex-start" id="resTercBags">Baixar em bags</button>
             <button type="button" class="btn" data-u="sc40" data-m="terc" style="justify-content:flex-start">Baixar em sacos de 40 kg</button>
+            <div class="none" style="color:var(--ink);font-weight:700;padding-bottom:0;margin-top:6px;border-top:1px solid var(--line);padding-top:12px">Cultivares Inova (VA) · imagem PNG</div>
+            <div class="none" style="padding-top:2px">Produzido × embarcado × descarte × estoque por cultivar · todas as embalagens · carga selecionada</div>
+            <button type="button" class="btn" data-u="sc40" data-m="inova" style="justify-content:flex-start">Baixar em sacos de 40 kg</button>
           </div></div>
         <button type="button" class="btn primary" id="btnNova" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M4 15v4h16v-4"/></svg>Carregar planilha</button>
       </div>
@@ -1587,6 +1590,61 @@ if (typeof module !== 'undefined') module.exports = DMS;
       c.lotes++; c.br+=brL/d; c.tr+=trL/d; c.mu+=o.rpB/d; });
     return Object.keys(m).map(function(k){ var c=m[k]; c.t=c.br+c.tr+c.mu; return c; }).filter(function(c){ return c.t>=0.5; }).sort(function(a,b){ return b.t-a.t; });
   }
+  function desenharInova(){
+    var m={}, data=fmtDate(S.cur.carga.dataExtracao), EM={'BAGS 5 MI':['bags','bag'],'SC 200 M':['sc 200M','sc 200M'],'SC 140 M':['sc 140M','sc 140M'],'BAGS 1000 KGS':['bags 1t','bag 1t']};
+    S.allLotes.forEach(function(o){
+      if(!/^VA/i.test(String(o.cultivar).trim())) return;
+      var c=m[o.cultivar]||(m[o.cultivar]={c:o.cultivar,lotes:0,prod:0,emb:0,ind:0,est:0,rp:0,pe:{}});
+      c.lotes++; c.prod+=o.prod/40; c.emb+=o.embk/40; c.ind+=o.ind/40; c.est+=o.saldo/40; c.rp+=o.rpB/40;
+      if(o.saldo>0.5) c.pe[o.emb]=(c.pe[o.emb]||0)+o.bags; });
+    var rows=Object.keys(m).map(function(k){ return m[k]; }).filter(function(c){ return c.prod>=0.5; }).sort(function(a,b){ return b.prod-a.prod; });
+    var T={lotes:0,prod:0,emb:0,ind:0,est:0,rp:0,pe:{}}; rows.forEach(function(c){ ['lotes','prod','emb','ind','est','rp'].forEach(function(k){ T[k]+=c[k]; }); for(var e in c.pe) T.pe[e]=(T.pe[e]||0)+c.pe[e]; });
+    var f=function(n){ return NF0.format(Math.round(n)); }, g=function(n){ return Math.round(n)?f(n):'—'; }, pc=function(a,b){ return b?Math.round(100*a/b)+'%':'—'; };
+    var embTxt=function(pe){ var ks=Object.keys(pe).filter(function(k){ return Math.round(pe[k])>0; }).sort(function(a,b){ return pe[b]-pe[a]; }); return ks.map(function(k){ var n=Math.round(pe[k]), e=EM[k]||[k,k]; return f(n)+' '+(n===1?e[1]:e[0]); }).join(' + ')||'—'; };
+    var W=1100, P=30, RH=32, H=270+RH*(rows.length+1)+20+62, k=2, CE='#4a7fc1', CD='#d0574a', CS='#6aa52a';
+    var cv=document.createElement('canvas'); cv.width=W*k; cv.height=H*k; var x=cv.getContext('2d'); x.scale(k,k);
+    var FF='"Segoe UI", Arial, Helvetica, sans-serif';
+    x.fillStyle='#ffffff'; x.fillRect(0,0,W,H);
+    function t(s,X,Y,font,col,al){ x.font=font; x.fillStyle=col; x.textAlign=al||'left'; x.textBaseline='alphabetic'; x.fillText(s,X,Y); }
+    function sp(s,X,Y,font,col,ls){ x.font=font; x.fillStyle=col; x.textAlign='left'; var cx=X; for(var i=0;i<s.length;i++){ x.fillText(s[i],cx,Y); cx+=x.measureText(s[i]).width+ls; } }
+    function rr(X,Y,w,h,r){ r=Math.min(r,w/2,h/2); x.beginPath(); x.moveTo(X+r,Y); x.arcTo(X+w,Y,X+w,Y+h,r); x.arcTo(X+w,Y+h,X,Y+h,r); x.arcTo(X,Y+h,X,Y,r); x.arcTo(X,Y,X+w,Y,r); x.closePath(); }
+    sp('DOIS MARCOS SEMENTES · CULTIVARES INOVA (VA)',P,40,'700 11px '+FF,'#4f8a1c',1.3);
+    t('Produzido × embarcado × em estoque',P,70,'700 22px '+FF,'#1d241f');
+    t('Volumes em sacos de 40 kg · posição de '+data,P,92,'400 13px '+FF,'#5f6b63');
+    t(rows.length+' cultivares · '+f(T.lotes)+' lotes · todas as embalagens',P,110,'400 13px '+FF,'#5f6b63');
+    t(f(T.est),W-P,70,'700 30px '+FF,'#2f5d0e','right'); t('sc 40 kg em estoque',W-P,92,'400 12px '+FF,'#5f6b63','right');
+    x.fillStyle='#4f8a1c'; x.fillRect(P,124,W-2*P,3);
+    var kp=[['PRODUZIDO','#9aa59d',f(T.prod),' sc'],['EMBARCADO',CE,f(T.emb),' sc · '+pc(T.emb,T.prod)],['DESCARTE',CD,f(T.ind),' sc · '+pc(T.ind,T.prod)],['EM ESTOQUE',CS,f(T.est),' sc · '+pc(T.est,T.prod)]], bw=(W-2*P-30)/4;
+    kp.forEach(function(q,i){ var X=P+i*(bw+10); rr(X,140,bw,62,8); x.strokeStyle='#e1e6e1'; x.lineWidth=1; x.stroke();
+      rr(X+12,156,10,10,3); x.fillStyle=q[1]; x.fill(); sp(q[0],X+28,165,'700 11px '+FF,'#5f6b63',0.7);
+      t(q[2],X+12,191,'700 20px '+FF,'#1d241f'); x.font='700 20px '+FF; var wv=x.measureText(q[2]).width; t(q[3],X+14+wv,191,'400 12px '+FF,'#5f6b63'); });
+    var cols={lot:200,prod:295,emb:390,ind:475,est:565,pc:655,pe:905,bar:917}, Y=235;
+    sp('CULTIVAR',P+8,Y,'700 11px '+FF,'#5f6b63',0.6);
+    [['LOTES',cols.lot],['PRODUZIDO',cols.prod],['EMBARCADO',cols.emb],['DESCARTE',cols.ind],['ESTOQUE',cols.est],['% EMBARC.',cols.pc],['ESTOQUE EM EMBALAGENS',cols.pe]].forEach(function(h){ sp(h[0],h[1]-(function(){ x.font='700 11px '+FF; return x.measureText(h[0]).width+h[0].length*0.6; })(),Y,'700 11px '+FF,'#5f6b63',0.6); });
+    x.fillStyle='#d9dfda'; x.fillRect(P,Y+9,W-2*P,1);
+    var mx=rows.reduce(function(a,c){ return Math.max(a,c.prod); },0)||1, y0=Y+10, BW=W-P-cols.bar-4;
+    rows.forEach(function(c,i){ var ry=y0+i*RH, by=ry+RH/2+5;
+      if(i%2){ x.fillStyle='#f7f9f6'; x.fillRect(P,ry,W-2*P,RH); }
+      x.fillStyle='#eef1ee'; x.fillRect(P,ry+RH-1,W-2*P,1);
+      var nm=c.c; x.font='400 13px '+FF; while(x.measureText(nm).width>cols.lot-P-40&&nm.length>4) nm=nm.slice(0,-2); if(nm!==c.c) nm=nm.replace(/.$/,'…');
+      t(nm,P+8,by,'400 13px '+FF,'#1d241f'); t(f(c.lotes),cols.lot,by,'400 13px '+FF,'#1d241f','right');
+      t(f(c.prod),cols.prod,by,'700 13px '+FF,'#1d241f','right'); t(g(c.emb),cols.emb,by,'400 13px '+FF,'#1d241f','right'); t(g(c.ind),cols.ind,by,'400 13px '+FF,'#1d241f','right');
+      t(f(c.est),cols.est,by,'700 13px '+FF,'#2f5d0e','right'); t(pc(c.emb,c.prod),cols.pc,by,'400 13px '+FF,'#5f6b63','right'); t(embTxt(c.pe),cols.pe,by,'400 12px '+FF,'#5f6b63','right');
+      var full=c.prod/mx*BW, sum=c.emb+c.ind+c.est||1, bx=cols.bar+4;
+      [[c.emb,CE],[c.ind,CD],[c.est,CS]].forEach(function(q){ var w=q[0]/sum*full; if(w>0.5){ rr(bx,ry+RH/2-5,Math.max(w-2,2),10,3); x.fillStyle=q[1]; x.fill(); bx+=w; } });
+    });
+    var fy=y0+rows.length*RH; x.fillStyle='#1d241f'; x.fillRect(P,fy,W-2*P,2);
+    var ty=fy+22; t('Total',P+8,ty,'700 13px '+FF,'#1d241f');
+    [[f(T.lotes),cols.lot],[f(T.prod),cols.prod],[f(T.emb),cols.emb],[f(T.ind),cols.ind],[f(T.est),cols.est],[pc(T.emb,T.prod),cols.pc]].forEach(function(q){ t(q[0],q[1],ty,'700 13px '+FF,'#1d241f','right'); });
+    t(embTxt(T.pe),cols.pe,ty,'700 12px '+FF,'#5f6b63','right');
+    var ly=ty+28, lx=P; [['Embarcado',CE],['Descarte',CD],['Em estoque',CS]].forEach(function(q){ rr(lx,ly-9,10,10,3); x.fillStyle=q[1]; x.fill(); t(q[0],lx+15,ly,'400 12px '+FF,'#5f6b63'); x.font='400 12px '+FF; lx+=30+x.measureText(q[0]).width; });
+    t('· barra proporcional ao volume produzido',lx,ly,'400 12px '+FF,'#5f6b63');
+    var note='Estoque = produzido − descarte (IND) − embarcado. Sacos de 40 kg = kg ÷ 40.'+(T.rp>=0.5?' O estoque inclui '+f(T.rp)+' sc em reserva de plantio (coluna RP).':'')+' Fonte: Resumo de Produção extraído em '+data+'.';
+    x.font='400 11px '+FF; var words=note.split(' '), line='', ny=ly+24;
+    words.forEach(function(wd){ var tst=line?line+' '+wd:wd; if(x.measureText(tst).width>W-2*P){ t(line,P,ny,'400 11px '+FF,'#7a857e'); line=wd; ny+=16; } else line=tst; });
+    if(line) t(line,P,ny,'400 11px '+FF,'#7a857e');
+    return {canvas:cv,total:T.est,unit:'sc'};
+  }
   function desenharTerc(unit){
     var es=embSel(), rows=resumoTercRows(unit), sc=unit==='sc40', u=sc?'sc':es.u, data=fmtDate(S.cur.carga.dataExtracao);
     var f=function(n){ return NF0.format(Math.round(n)); }, g=function(n){ return Math.round(n)?f(n):'—'; };
@@ -1631,11 +1689,11 @@ if (typeof module !== 'undefined') module.exports = DMS;
   function baixarResumo(dl,unit,modo){
     var m=$('offMsg'); m.hidden=false; m.className='msg';
     if(!S.cur){ m.className='msg err'; m.textContent='Nenhuma carga aberta.'; return; }
-    var mult=modo==='mult', terc=modo==='terc', r=terc?desenharTerc(unit):desenharResumo(unit,modo), dt=S.cur.carga.dataExtracao.split('-').reverse().join('-'), eg=$('gEmb').value;
-    var nome=terc?'saldo_terceiros_DMS_'+(unit==='sc40'?'sc40kg':(eg?eg.replace(/\s+/g,''):'todas'))+'_'+dt+'.png':mult?'saldo_reserva_plantio_DMS_'+(unit==='sc40'?'sc40kg':(eg?eg.replace(/\s+/g,''):'todas'))+'_'+dt+'.png':'saldo_branco_tratado_DMS_'+(unit==='sc40'?'sc40kg':'bags5MI')+'_'+dt+'.png';
+    var mult=modo==='mult', terc=modo==='terc', inova=modo==='inova', r=inova?desenharInova():terc?desenharTerc(unit):desenharResumo(unit,modo), dt=S.cur.carga.dataExtracao.split('-').reverse().join('-'), eg=$('gEmb').value;
+    var nome=inova?'resumo_inova_VA_sc40kg_'+dt+'.png':terc?'saldo_terceiros_DMS_'+(unit==='sc40'?'sc40kg':(eg?eg.replace(/\s+/g,''):'todas'))+'_'+dt+'.png':mult?'saldo_reserva_plantio_DMS_'+(unit==='sc40'?'sc40kg':(eg?eg.replace(/\s+/g,''):'todas'))+'_'+dt+'.png':'saldo_branco_tratado_DMS_'+(unit==='sc40'?'sc40kg':'bags5MI')+'_'+dt+'.png';
     r.canvas.toBlob(function(blob){
       if(!blob){ m.className='msg err'; m.textContent='Não foi possível gerar a imagem.'; return; }
-      dl.save({filename:nome,data:blob}).then(function(){ m.className='msg ok'; m.textContent='Imagem '+nome+' baixada ('+NF0.format(Math.round(r.total))+' '+r.unit+(terc?' de terceiros em estoque':mult?' em reserva de plantio':' disponíveis')+'). Cole no corpo do e-mail.'; })
+      dl.save({filename:nome,data:blob}).then(function(){ m.className='msg ok'; m.textContent='Imagem '+nome+' baixada ('+NF0.format(Math.round(r.total))+' '+r.unit+(inova?' das cultivares VA em estoque':terc?' de terceiros em estoque':mult?' em reserva de plantio':' disponíveis')+'). Cole no corpo do e-mail.'; })
         .catch(function(e){ var c=e&&e.code; if(c==='declined'){ m.hidden=true; return; } m.className='msg err'; m.textContent='Não foi possível baixar ('+(c||e)+').'; });
     },'image/png');
   }
