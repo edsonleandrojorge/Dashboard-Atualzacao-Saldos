@@ -8,8 +8,8 @@ $painel = @('index.html', 'core.js', 'scripts', 'enviar-planilhas.ps1')
 
 try {
     Set-Location $repo
-    # Planilhas: só arquivos NOVOS. Planilha já enviada que foi aberta/alterada é ignorada.
-    $novas = @(G -c core.quotePath=false ls-files --others --exclude-standard -- planilhas |
+    # Planilhas (safra atual e safras anteriores): só arquivos NOVOS. Planilha já enviada que foi aberta/alterada é ignorada.
+    $novas = @(G -c core.quotePath=false ls-files --others --exclude-standard -- planilhas safras-anteriores |
         Where-Object { "$_" -match '\.(xls|xlsx|xlsm)$' -and "$_" -notmatch '~\$' })
     $mud = @(G status --porcelain -- $painel)
     if ($novas.Count -eq 0 -and $mud.Count -eq 0) { exit 0 }
@@ -18,7 +18,7 @@ try {
     G add -A -- $painel | Out-Null
     $arquivos = (G -c core.quotePath=false diff --cached --name-only) -join ', '
     if (-not $arquivos) { exit 0 }
-    if ($novas.Count -gt 0) { $titulo = 'Nova planilha' } else { $titulo = 'Melhoria do painel' }
+    if ($novas | Where-Object { "$_" -like 'safras-anteriores/*' }) { $titulo = 'Safra anterior' } elseif ($novas.Count -gt 0) { $titulo = 'Nova planilha' } else { $titulo = 'Melhoria do painel' }
     G commit -m "${titulo}: $arquivos" | Out-Null
     # merge (sem rebase): não mexe em planilhas abertas no Excel
     G pull --no-rebase --no-edit | Out-Null

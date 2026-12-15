@@ -46,3 +46,36 @@ idx.cargas.sort((a, b) => (a.ordem < b.ordem ? -1 : 1));
 idx.atualizadoEm = new Date().toISOString();
 fs.writeFileSync(IDX, JSON.stringify(idx));
 console.log(novas ? `${novas} carga(s) nova(s). Total no histórico: ${idx.cargas.length}.` : 'Nenhuma planilha nova.');
+
+// ---------- Safras anteriores: planilha final de cada safra (pasta "safras-anteriores/") ----------
+// Nome do arquivo com os anos, ex.: "Safra 2024-2025.xls" -> safra 24/25. Gera data/safras/<id>.json e data/safras/index.json.
+const PASTA_S = path.join(ROOT, 'safras-anteriores');
+const DIR_S = path.join(ROOT, 'data', 'safras');
+const IDX_S = path.join(DIR_S, 'index.json');
+if (fs.existsSync(PASTA_S)) {
+  fs.mkdirSync(DIR_S, { recursive: true });
+  const sx = fs.existsSync(IDX_S) ? JSON.parse(fs.readFileSync(IDX_S, 'utf8')) : { safras: [] };
+  let mudou = 0;
+  for (const nome of fs.readdirSync(PASTA_S).filter(f => /\.(xls|xlsx|xlsm)$/i.test(f) && !/^~\$/.test(f)).sort()) {
+    const m = nome.match(/(20\d{2})\D{1,3}(20\d{2})/);
+    if (!m) { console.error(`ERRO ${nome}: coloque os anos no nome, ex.: "Safra 2024-2025.xls"`); process.exitCode = 1; continue; }
+    const id = m[1] + '-' + m[2], label = m[1].slice(2) + '/' + m[2].slice(2);
+    const buf = fs.readFileSync(path.join(PASTA_S, nome));
+    const hash = crypto.createHash('sha1').update(buf).digest('hex');
+    const atual = sx.safras.find(s => s.id === id);
+    if (atual && atual.hash === hash) continue;
+    try {
+      const wb = XLSX.read(buf, { type: 'buffer' });
+      const aoa = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: '' });
+      const p = DMS.parseAoA(aoa, nome);
+      if (!p.rows.length) throw new Error('nenhum lote encontrado');
+      const arq = `data/safras/${id}.json`;
+      fs.writeFileSync(path.join(ROOT, arq), JSON.stringify({ v: 1, id, label, arquivo: nome, fields: p.fields, rows: p.rows }));
+      const reg = { id, label, arquivo: nome, file: arq, hash, enviadoEm: new Date().toISOString(), totais: DMS.resumo(p.rows.map(DMS.lote)) };
+      sx.safras = sx.safras.filter(s => s.id !== id).concat([reg]).sort((a, b) => (a.id < b.id ? 1 : -1));
+      mudou++;
+      console.log(`OK  safra ${label} (${nome}): ${p.rows.length} lotes`);
+    } catch (e) { console.error(`ERRO ${nome}: ${e.message}`); process.exitCode = 1; }
+  }
+  if (mudou || !fs.existsSync(IDX_S)) fs.writeFileSync(IDX_S, JSON.stringify(sx));
+}

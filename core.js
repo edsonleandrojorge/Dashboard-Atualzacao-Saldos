@@ -45,11 +45,11 @@ var DMS = (function () {
     });
     return { map: map, avisos: avisos };
   }
-  // Origem pela nomenclatura do lote: NNDM… = Dois Marcos, UWML… = BASF, demais = terceiros
+  // Origem pela nomenclatura do lote: NNDM… = Dois Marcos, ?WML… = BASF (UWML na safra 25/26, SWML na 24/25), demais = terceiros
   function origem(lote) {
     var l = String(lote || '').toUpperCase();
     if (/^\d{2}DM/.test(l)) return 'DM';
-    if (/^UWML/.test(l)) return 'BASF';
+    if (/^[A-Z]WML/.test(l)) return 'BASF';
     return 'TERC';
   }
   // Tecnologia pela nomenclatura da cultivar

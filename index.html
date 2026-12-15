@@ -37,6 +37,41 @@
 .thm{min-width:42px;padding:9px 12px}
 .thm .sun{display:none} :root[data-theme="light"] .thm .sun{display:block} :root[data-theme="light"] .thm .moon{display:none}
 [hidden]{display:none!important}
+.cmpbars{display:flex;flex-direction:column;gap:10px}
+.cmpbars .r{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:12px;align-items:center}
+.cmpbars .r b{font-size:.95rem} .cmpbars .r small{display:block;color:var(--muted);font-size:.74rem;font-weight:500}
+.cmpbars .trk{display:flex;height:18px;gap:2px;border-radius:7px;overflow:hidden}
+.cmpbars .trk i{display:block;height:100%}
+.cmpbars .tot{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.cmpbars .r{grid-template-columns:1fr}.cmpbars .tot{text-align:left}}
+.kpi .cmpl{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px;font-size:.84rem}
+.kpi .cmpl div{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.kpi .cmpl span{color:var(--muted)} .kpi .cmpl b{font-variant-numeric:tabular-nums}
+.destleg div.cl{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;background:none;border:0;padding:6px 0 0;border-top:1px solid var(--line);border-radius:0;margin-top:4px}
+.kpi .cmpl .delta,.destleg .delta,.cmpt .delta{white-space:nowrap;flex:none}
+.cmpt tbody tr.g1 td{border-top:1px solid var(--line-2)}
+.cmpt tbody tr.sv td{border-bottom:0}
+.cmpt td.sl{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.cmpt tr.vr td{font-size:.78rem;color:var(--muted);padding-top:2px;padding-bottom:10px}
+.cmpt tr.cur td:not(:first-child){font-weight:600}
+.cmpseg button{min-height:30px;padding:5px 10px;font-size:.8rem}
+.ta th.gh{text-align:center;color:var(--ink);border-bottom:2px solid var(--line-2)} .ta td.c,.ta th.c{background:var(--lime-soft)} .ta .sep{border-left:1px solid var(--line)}
+.vb .grp{border-top:1px solid var(--line);padding:8px 0;display:flex;flex-direction:column;gap:4px}
+.vb .row{display:grid;grid-template-columns:150px 48px minmax(0,1fr) 230px;gap:10px;align-items:center}
+.vb .yr{font-size:.78rem;color:var(--muted);font-weight:600} .vb .num{text-align:right;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;display:flex;justify-content:flex-end;gap:6px;align-items:center}
+.vb .trk{display:flex;height:14px;gap:2px;border-radius:5px;overflow:hidden;min-width:2px} .vb .trk i{display:block;height:100%} .vb .old .trk{opacity:.45}
+.vb .ind{font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+@media (max-width:760px){.vb .row{grid-template-columns:60px minmax(0,1fr)}.vb .row>div:first-child{grid-column:1/-1}.vb .num{grid-column:1/-1;justify-content:flex-start}}
+.vc{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.vc .gc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:9px;background:var(--panel)}
+.vc .t{font-weight:700} .vc .big{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px} .vc .big small{font-size:.76rem;color:var(--muted);font-weight:600}
+.vc .ln{display:grid;grid-template-columns:42px 1fr;gap:8px;align-items:center;font-size:.76rem;color:var(--muted)}
+.vc .trk{display:flex;height:12px;gap:2px;border-radius:5px;overflow:hidden} .vc .trk i{display:block;height:100%} .vc .old .trk{opacity:.45}
+.vc .kv{display:grid;grid-template-columns:1fr auto auto auto;gap:4px 10px;font-size:.82rem;align-items:center;border-top:1px solid var(--line);padding-top:8px;font-variant-numeric:tabular-nums}
+.vc .kv span{color:var(--muted)} .vc .kv b,.vc .kv .r{text-align:right}
+.sub3{font-size:.9rem;margin:0 0 6px}
+.divg .r{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 90px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:.84rem}
+.divg .r small{color:var(--muted)} .divg .bw{display:flex} .divg .bw i{display:block;height:12px;border-radius:4px} .divg .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 html,body{background:var(--bg)}
 body{color:var(--ink);font-family:var(--f);font-size:14px;line-height:1.45}
 button,select,input{font:inherit;color:inherit}
@@ -260,6 +295,7 @@ tr.open .caret{transform:rotate(90deg)}
       <button type="button" role="tab" id="tab-safra" aria-selected="false" aria-controls="p-safra"><svg class="i" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 16V9M11 16V5M16 16v-4M21 16V8"/></svg>Panorama da safra</button>
       <button type="button" role="tab" id="tab-cult" aria-selected="false" aria-controls="p-cult"><svg class="i" viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 13c-4 0-7-3-7-7 4 0 7 3 7 7z"/><path d="M12 15c3 0 6-2 6-6-3 0-6 2-6 6z"/></svg>Cultivares<span class="count" id="nCult"></span></button>
       <button type="button" role="tab" id="tab-lotes" aria-selected="false" aria-controls="p-lotes"><svg class="i" viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg>Lotes<span class="count" id="nLotes"></span></button>
+      <button type="button" role="tab" id="tab-comp" aria-selected="false" aria-controls="p-comp" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 3v4h4"/></svg>Histórico de safras</button>
       <button type="button" role="tab" id="tab-cargas" aria-selected="false" aria-controls="p-cargas" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M4 15v4h16v-4"/></svg>Cargas</button>
     </nav>
     <div class="sfoot">Saldos calculados do Resumo de Produção:<br>Produzido − Descarte (IND) − Embarcado.</div>
@@ -456,6 +492,43 @@ tr.open .caret{transform:rotate(90deg)}
       </div>
     </section>
 
+    <!-- HISTÓRICO DE SAFRAS -->
+    <section id="p-comp" role="tabpanel" aria-labelledby="tab-comp" class="col" hidden>
+      <p class="note" id="cmpNote" style="margin:0"></p>
+      <div class="grid g-kpi" id="cmpKpis"></div>
+      <div class="card">
+        <div class="ch"><h2><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></svg>Destino do volume produzido</h2><span class="note">Produzido = embarcado + descartado + estoque</span></div>
+        <div class="cmpbars" id="cmpBars"></div>
+        <div class="destleg" id="cmpDestLeg"></div>
+      </div>
+      <div class="card">
+        <div class="ch"><h2><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Por produção</h2><div class="seg cmpseg" data-b="orig" role="group" aria-label="Visualização"><button type="button" data-v="cards">Cartões</button><button type="button" data-v="tab">Tabela</button><button type="button" data-v="bars">Barras</button><button type="button" data-v="lin">Linhas por safra</button></div></div>
+        <div id="vCmpOrig"></div>
+      </div>
+      <div class="card">
+        <div class="ch"><h2><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg>Por classe</h2><div class="seg cmpseg" data-b="cls" role="group" aria-label="Visualização"><button type="button" data-v="cards">Cartões</button><button type="button" data-v="tab">Tabela</button><button type="button" data-v="bars">Barras</button><button type="button" data-v="lin">Linhas por safra</button></div></div>
+        <div id="vCmpCls"></div>
+      </div>
+      <div class="card">
+        <div class="ch"><h2><svg class="i" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Por tecnologia</h2><div class="seg cmpseg" data-b="tec" role="group" aria-label="Visualização"><button type="button" data-v="cards">Cartões</button><button type="button" data-v="tab">Tabela</button><button type="button" data-v="bars">Barras</button><button type="button" data-v="lin">Linhas por safra</button></div></div>
+        <div id="vCmpTec"></div>
+      </div>
+      <div class="card">
+        <div class="ch"><h2><svg class="i" viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M12 5v14"/></svg>Cultivares que mais mudaram</h2><span class="note" id="cmpDivNote">volume produzido · safra atual − safra anterior</span></div>
+        <div class="grid g-a"><div><h3 class="sub3">Maiores aumentos</h3><div class="divg" id="cmpDivUp"></div></div><div><h3 class="sub3">Maiores reduções</h3><div class="divg" id="cmpDivDn"></div></div></div>
+      </div>
+      <div class="card">
+        <div class="ch"><h2><svg class="i" viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 13c-4 0-7-3-7-7 4 0 7 3 7 7z"/><path d="M12 15c3 0 6-2 6-6-3 0-6 2-6 6z"/></svg>Produzido × embarcado por cultivar</h2><div class="seg cmpseg" data-b="cult" role="group" aria-label="Visualização"><button type="button" data-v="tab">Tabela</button><button type="button" data-v="lin">Linhas por safra</button></div></div>
+        <div class="searchrow">
+          <label class="search" for="cmpBusca"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" id="cmpBusca" placeholder="Buscar cultivar" autocomplete="off"></label>
+          <span class="note" id="cmpBuscaInfo"></span>
+        </div>
+        <div id="vCmpCult"></div>
+      </div>
+      <p class="note" style="margin:0" id="cmpObs"></p>
+    </section>
+
     <!-- CULTIVARES -->
     <section id="p-cult" role="tabpanel" aria-labelledby="tab-cult" class="card" hidden>
       <div class="ch"><h2>Saldo por cultivar</h2>
@@ -594,11 +667,11 @@ var DMS = (function () {
     });
     return { map: map, avisos: avisos };
   }
-  // Origem pela nomenclatura do lote: NNDM… = Dois Marcos, UWML… = BASF, demais = terceiros
+  // Origem pela nomenclatura do lote: NNDM… = Dois Marcos, ?WML… = BASF (UWML na safra 25/26, SWML na 24/25), demais = terceiros
   function origem(lote) {
     var l = String(lote || '').toUpperCase();
     if (/^\d{2}DM/.test(l)) return 'DM';
-    if (/^UWML/.test(l)) return 'BASF';
+    if (/^[A-Z]WML/.test(l)) return 'BASF';
     return 'TERC';
   }
   // Tecnologia pela nomenclatura da cultivar
@@ -776,7 +849,7 @@ if (typeof module !== 'undefined') module.exports = DMS;
   }
 
   // ---------- render ----------
-  function renderAll(){ renderHead(); renderKpis(); renderCultChart(); renderProd(); renderEmb(); renderHist(); renderMov(); renderCult(); renderLotes(); renderCargas(); renderSafra(); }
+  function renderAll(){ renderHead(); renderKpis(); renderCultChart(); renderProd(); renderEmb(); renderHist(); renderMov(); renderCult(); renderLotes(); renderCargas(); renderSafra(); renderComp(); }
 
   function renderHead(){
     var sel=$('selCarga'); sel.textContent='';
@@ -1447,10 +1520,11 @@ if (typeof module !== 'undefined') module.exports = DMS;
   function setTab(name,keep){
     if(!keep && (name==='cult'||name==='lotes')){ S.foco=null; S.lotesDe=null; }
     S.tab=name; renderCrumbs();
-    ['geral','safra','cult','lotes','cargas'].forEach(function(n){ $('tab-'+n).setAttribute('aria-selected',n===name?'true':'false'); $('p-'+n).hidden=n!==name; });
+    ['geral','safra','comp','cult','lotes','cargas'].forEach(function(n){ $('tab-'+n).setAttribute('aria-selected',n===name?'true':'false'); $('p-'+n).hidden=n!==name; });
     if(name==='geral'){ renderCultChart(); renderHist(); }
     if(name==='lotes'){ renderLotes(); }
     if(name==='safra'){ renderSafra(); }
+    if(name==='comp'){ renderComp(); }
   }
   // clique simples: seleciona só uma; Ctrl/Shift (ou ⌘) + clique: soma ou retira da seleção
   function setOrig(v,add){
@@ -1459,7 +1533,7 @@ if (typeof module !== 'undefined') module.exports = DMS;
     else S.origs=(S.origs.size===1&&S.origs.has(v))?new Set():new Set([v]);
     document.querySelectorAll('#segOrig button').forEach(function(b){ b.setAttribute('aria-pressed',(b.dataset.v?S.origs.has(b.dataset.v):!S.origs.size)?'true':'false'); });
     S.limit=100; applyFilters(); }
-  ['geral','safra','cult','lotes','cargas'].forEach(function(n){ $('tab-'+n).addEventListener('click',function(){ setTab(n); }); });
+  ['geral','safra','comp','cult','lotes','cargas'].forEach(function(n){ $('tab-'+n).addEventListener('click',function(){ setTab(n); }); });
   [['kSaldo','saldo'],['kDisp','disp'],['kRp','rp'],['kTrat','trat']].forEach(function(p){
     var card=$(p[0]).closest('.kpi');
     card.addEventListener('click',function(){ abrirFoco(p[1]); });
@@ -1726,7 +1800,153 @@ if (typeof module !== 'undefined') module.exports = DMS;
       if(!S.cargas.length){ renderAll(); return; }
       S.follow=true; selectCarga(S.cargas[0].id);
     }).catch(function(e){ $('metaCarga').textContent='Não consegui carregar os dados do painel ('+(e.message||e)+').'; });
+    carregarSafras();
   }
+
+  // ---------- histórico de safras ----------
+  S.safras=[]; S.safraLotes={};
+  function safraAtualLabel(){ var c={}; S.allLotes.forEach(function(o){ var m=/^(\d{2})DM/.exec(o.lote); if(m) c[m[1]]=(c[m[1]]||0)+1; });
+    var y=Object.keys(c).sort(function(a,b){ return c[b]-c[a]; })[0]; if(!y) return 'Atual'; var n=+y; return String((n+99)%100).padStart(2,'0')+'/'+y; }
+  function carregarSafras(){
+    return fetch('data/safras/index.json?v='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(ix){ S.safras=(ix.safras||[]).slice().sort(function(a,b){ return a.id<b.id?1:-1; }); $('tab-comp').hidden=!S.safras.length; }).catch(function(){ $('tab-comp').hidden=true; });
+  }
+  function lotesSafra(sf){
+    if(S.safraLotes[sf.id]) return Promise.resolve(S.safraLotes[sf.id]);
+    return fetch(sf.file+'?h='+String(sf.hash||'').slice(0,8)).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){ var L=j.rows.map(DMS.lote); S.safraLotes[sf.id]=L; return L; });
+  }
+  function aggL(L){ var a={n:0,ne:0,ni:0,prod:0,prodB:0,emb:0,embB:0,ind:0,indB:0,sal:0,salB:0,rp:0,rpB:0,disp:0,dispB:0,cult:{}};
+    L.forEach(function(o){ a.n++; if(o.embk>0.5) a.ne++; if(o.ind>0.5) a.ni++; a.prod+=o.prod; a.prodB+=o.prodBags; a.emb+=o.embk; a.embB+=o.embkBags; a.ind+=o.ind; a.indB+=o.indBags; a.sal+=o.saldo; a.salB+=o.bags; a.rp+=o.rpB; a.rpB+=o.rpBags; a.disp+=o.disp; a.dispB+=o.dispBags; a.cult[o.cultivar]=1; });
+    a.nc=Object.keys(a.cult).length; return a; }
+  function groupL(L,kf){ var m={}; L.forEach(function(o){ var k=kf(o); (m[k]=m[k]||[]).push(o); }); var r={}; for(var k in m) r[k]=aggL(m[k]); return r; }
+  function av(a,k){ return aval(a[k],a[k+'B']); }
+  function pctOf(a,k){ return av(a,'prod')?av(a,k)/av(a,'prod')*100:0; }
+  function pf(v){ return NF1.format(v)+'%'; }
+  function deltaEl(a,b,pp,inv){ if(a==null||b==null||(!pp&&!b)) return el('span','delta','—');
+    var v=pp?a-b:(a-b)/b*100; return el('span','delta'+(Math.abs(v)<0.05?'':((v>0)!==!!inv?' up':' down')),(v>0?'+':'')+NF1.format(v)+(pp?' p.p.':'%')); }
+  function renderComp(){
+    if(S.tab!=='comp'||!S.cur) return;
+    var lab=safraAtualLabel(), cur={label:lab,lotes:S.allLotes.filter(okG),sub:'posição de '+fmtDate(S.cur.carga.dataExtracao)+' · em andamento'};
+    $('cmpNote').textContent='Carregando safras…';
+    Promise.all(S.safras.map(lotesSafra)).then(function(Ls){
+      var SF=[cur].concat(S.safras.map(function(sf,i){ return {label:sf.label,lotes:Ls[i].filter(okG),sub:'planilha final da safra'}; }));
+      SF.forEach(function(x){ x.a=aggL(x.lotes); });
+      var two=SF.length>1, A=SF[0], B=SF[1], u=uName();
+      $('cmpNote').textContent='Panorama da safra '+A.label+' (em andamento, posição de '+fmtDate(S.cur.carga.dataExtracao)+')'+(two?' comparado com a safra '+SF.slice(1).map(function(x){ return x.label; }).join(', ')+' (planilha final)':'')+' · valores em '+u+'.';
+      $('cmpObs').textContent='Os filtros do topo (produção, finalidade, embalagem e unidade) valem para todas as safras. Variação = safra '+A.label+(two?' em relação à '+B.label:'')+'; para descarte, queda aparece em verde. Como a safra atual ainda está em andamento, embarque, descarte e estoque ainda vão mudar.';
+      // cartões
+      var K=[['Produzido na safra','prod',null,function(x){ return NF0.format(x.a.n)+' lotes · '+x.a.nc+' cultivares'; }],
+             ['Embarcado','emb','var(--c-emb)',function(x){ return pf(pctOf(x.a,'emb'))+' do produzido'; }],
+             ['Descartado (IND)','ind','var(--c-ind)',function(x){ return pf(pctOf(x.a,'ind'))+' do produzido'; }],
+             ['Em estoque','sal','var(--c-disp)',function(x){ return pf(pctOf(x.a,'sal'))+' do produzido'; }]];
+      var kb=$('cmpKpis'); kb.textContent='';
+      K.forEach(function(k){ var c=el('div','card kpi'), h=el('div','kh'); h.appendChild(document.createTextNode(k[0]+' · safra '+A.label)); c.appendChild(h);
+        var v=el('div','v',afmt(av(A.a,k[1]))); v.appendChild(el('small',null,u)); c.appendChild(v); c.appendChild(el('div','pct',k[3](A)));
+        if(k[2]){ var pg=el('div','prog'), i=el('i'); i.style.width=Math.min(100,pctOf(A.a,k[1]))+'%'; i.style.background=k[2]; pg.appendChild(i); c.appendChild(pg); }
+        var l=el('div','cmpl');
+        SF.slice(1).forEach(function(x){ var d=el('div'); d.appendChild(el('span',null,'Safra '+x.label)); d.appendChild(el('b',null,afmt(av(x.a,k[1]))+' '+u)); l.appendChild(d);
+          var d2=el('div'); d2.appendChild(el('span',null,k[1]==='prod'?NF0.format(x.a.n)+' lotes':k[3](x))); d2.appendChild(deltaEl(av(A.a,k[1]),av(x.a,k[1]),false,k[1]==='ind')); l.appendChild(d2);
+          if(k[1]!=='prod'){ var d3=el('div'); d3.appendChild(el('span',null,'Var. no % do produzido')); d3.appendChild(deltaEl(pctOf(A.a,k[1]),pctOf(x.a,k[1]),true,k[1]==='ind')); l.appendChild(d3); } });
+        c.appendChild(l); kb.appendChild(c); });
+      // destino
+      var DS=[['emb','Embarcado','var(--c-emb)'],['ind','Descartado','var(--c-ind)'],['rp','Reserva de plantio','var(--c-rp)'],['disp','Disponível em estoque','var(--c-disp)']];
+      var bx=$('cmpBars'); bx.textContent=''; var mx=Math.max.apply(null,SF.map(function(x){ return av(x.a,'prod'); }))||1;
+      SF.forEach(function(x){ var r=el('div','r'), l=el('div'); l.appendChild(el('b',null,'Safra '+x.label)); l.appendChild(el('small',null,x.sub)); r.appendChild(l);
+        var w=el('div'), t=el('div','trk dest'); t.style.width=(av(x.a,'prod')/mx*100)+'%';
+        DS.forEach(function(q){ var v=av(x.a,q[0]), p=pctOf(x.a,q[0]); if(p>0.05){ var i=el('i'); i.style.width=p+'%'; i.style.background=q[2]; i.title=q[1]+': '+afmt(v)+' '+u+' ('+pf(p)+')'; t.appendChild(i); } });
+        w.appendChild(t); r.appendChild(w); r.appendChild(el('div','tot',afmt(av(x.a,'prod'))+' '+u)); bx.appendChild(r); });
+      var lg=$('cmpDestLeg'); lg.textContent='';
+      DS.forEach(function(q){ var c=el('div'), sp=el('span'), dt=el('i','dot'); dt.style.background=q[2]; sp.appendChild(dt); sp.appendChild(document.createTextNode(q[1])); c.appendChild(sp);
+        c.appendChild(el('b',null,afmt(av(A.a,q[0])))); c.appendChild(el('small',null,u+' · '+pf(pctOf(A.a,q[0]))+' do produzido · '+A.label));
+        SF.slice(1).forEach(function(x){ var d=el('div','cl'); d.appendChild(el('span',null,x.label+': '+afmt(av(x.a,q[0]))+' · '+pf(pctOf(x.a,q[0])))); d.appendChild(deltaEl(pctOf(A.a,q[0]),pctOf(x.a,q[0]),true,q[0]==='ind')); c.appendChild(d); });
+        lg.appendChild(c); });
+      // tabelas no formato do Panorama: uma linha por safra + variação
+      var COLS=[['Lotes',function(a){ return a.n; },'n'],['Produzido',function(a){ return av(a,'prod'); },'v'],['Embarcado',function(a){ return av(a,'emb'); },'v'],['% emb.',function(a){ return pctOf(a,'emb'); },'p'],
+                ['Descarte',function(a){ return av(a,'ind'); },'v',1],['% desc.',function(a){ return pctOf(a,'ind'); },'p',1],['Estoque',function(a){ return av(a,'sal'); },'v']];
+      function cmpTable(id,first,keyf,keys,labf,extra){
+        var G=SF.map(function(x){ return groupL(x.lotes,keyf); }), tb=$(id), cols=(extra||[]).concat(COLS);
+        var th=tb.tHead; th.textContent=''; var hr=el('tr'); hr.appendChild(el('th',null,first)); hr.appendChild(el('th',null,'Safra')); cols.forEach(function(c){ hr.appendChild(el('th','n',c[0])); }); th.appendChild(hr);
+        var bd=tb.tBodies[0]; bd.textContent='';
+        keys.forEach(function(k){ if(!G.some(function(g){ return g[k]&&g[k].prod>0.5; })) return;
+          SF.forEach(function(x,i){ var a=G[i][k], tr=el('tr',(i?'':'g1 cur')+(two?' sv':'')), c0=el('td');
+            if(!i){ var l=labf(k); if(typeof l==='string') c0.textContent=l; else c0.appendChild(l); } tr.appendChild(c0);
+            tr.appendChild(el('td','sl',x.label));
+            cols.forEach(function(c){ tr.appendChild(el('td','n',a?(c[2]==='p'?pf(c[1](a,i)):(c[2]==='n'?NF0.format(c[1](a,i)):afmt(c[1](a,i)))):'—')); });
+            bd.appendChild(tr); });
+          if(two){ var tr=el('tr','vr'); tr.appendChild(el('td')); tr.appendChild(el('td','sl','Var.'));
+            cols.forEach(function(c){ var td=el('td','n'), a=G[0][k], b=G[1][k]; td.appendChild(deltaEl(a?c[1](a,0):null,b?c[1](b,1):null,c[2]==='p',c[3])); tr.appendChild(td); }); bd.appendChild(tr); }
+        });
+      }
+      function keysBy(fn){ var G=SF.map(function(x){ return groupL(x.lotes,fn); }); return Object.keys(G.reduce(function(s,g){ for(var k in g) s[k]=1; return s; },{})).sort(function(a,b){ var f=function(k){ return G.map(function(g){ return g[k]?av(g[k],'prod'):0; }); }, x=f(a), y=f(b); return (y[0]-x[0])||((y[1]||0)-(x[1]||0)); }); }
+      var TOT=SF.map(function(x){ return x.a; }), XT=[['Cultivares',function(a){ return a.nc; },'n'],['Part. no embarcado',function(a,i){ return av(TOT[i],'emb')?av(a,'emb')/av(TOT[i],'emb')*100:0; },'p']];
+      function bloco(cid,blk,first,keyf,keys,labf,extra){
+        var c=$(cid), m=cmpModo(blk); c.textContent='';
+        document.querySelectorAll('.cmpseg[data-b="'+blk+'"] button').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.v===m?'true':'false'); });
+        var G=SF.map(function(x){ return groupL(x.lotes,keyf); }), ks=keys.filter(function(k){ return G.some(function(g){ return g[k]&&g[k].prod>0.5; }); });
+        if(m==='lin'){ var w=el('div',blk==='cult'?'tbl-wrap':'tbl-wrap flat'), t=el('table','cmpt'); t.appendChild(el('thead')); t.appendChild(el('tbody')); t.id=cid+'T'; w.appendChild(t); c.appendChild(w); cmpTable(t.id,first,keyf,ks,labf,extra); return; }
+        if(m==='tab'){ c.appendChild(vTab(G,ks,labf,blk==='cult')); return; }
+        if(m==='bars'){ c.appendChild(vBars(G,ks,labf)); return; }
+        c.appendChild(vCards(G,ks,labf));
+      }
+      function segsF(x){ return DS.map(function(q){ var i=el('i'); i.style.width=pctOf(x,q[0])+'%'; i.style.background=q[2]; i.title=q[1]+': '+pf(pctOf(x,q[0])); return i; }); }
+      function vTab(G,ks,labf,tall){
+        var w=el('div',tall?'tbl-wrap':'tbl-wrap flat'), t=el('table','ta'), th=el('thead'), r1=el('tr'), r2=el('tr');
+        r1.appendChild(el('th')); r2.appendChild(el('th'));
+        var MS=[['Produzido',function(a){ return av(a,'prod'); },0,0],['% embarcado',function(a){ return pctOf(a,'emb'); },1,0],['% descarte',function(a){ return pctOf(a,'ind'); },1,1],['Estoque',function(a){ return av(a,'sal'); },0,0]];
+        MS.forEach(function(m,j){ var h=el('th','gh sep',m[0]+(m[2]?'':' ('+u+')')); h.colSpan=SF.length+(two&&j<3?1:0); r1.appendChild(h);
+          SF.forEach(function(x,i){ r2.appendChild(el('th','n'+(i?'':' c sep'),x.label)); }); if(two&&j<3) r2.appendChild(el('th','n','Var.')); });
+        th.appendChild(r1); th.appendChild(r2); t.appendChild(th); var bd=el('tbody');
+        ks.forEach(function(k){ var tr=el('tr'), c0=el('td'), l=labf(k); if(typeof l==='string') c0.textContent=l; else c0.appendChild(l); tr.appendChild(c0);
+          MS.forEach(function(m,j){ SF.forEach(function(x,i){ var a=G[i][k]; tr.appendChild(el('td','n'+(i?'':' c sep'),a?(m[2]?pf(m[1](a)):afmt(m[1](a))):'—')); if(!i&&a) tr.lastChild.style.fontWeight='700'; });
+            if(two&&j<3){ var td=el('td','n'); td.appendChild(deltaEl(G[0][k]?m[1](G[0][k]):null,G[1][k]?m[1](G[1][k]):null,!!m[2],!!m[3])); tr.appendChild(td); } });
+          bd.appendChild(tr); });
+        t.appendChild(bd); w.appendChild(t); return w; }
+      function vBars(G,ks,labf){
+        var box=el('div','vb'), mx=0; ks.forEach(function(k){ G.forEach(function(g){ if(g[k]) mx=Math.max(mx,av(g[k],'prod')); }); }); mx=mx||1;
+        ks.forEach(function(k){ var gp=el('div','grp');
+          SF.forEach(function(x,i){ var a=G[i][k], r=el('div','row'+(i?' old':'')), c0=el('div'); if(!i){ var l=labf(k), bb=el('b'); if(typeof l==='string') bb.textContent=l; else bb.appendChild(l); c0.appendChild(bb); } r.appendChild(c0);
+            r.appendChild(el('div','yr',x.label)); var cw=el('div'), tk=el('div','trk'); if(a){ tk.style.width=(av(a,'prod')/mx*100)+'%'; segsF(a).forEach(function(s){ tk.appendChild(s); }); } cw.appendChild(tk); r.appendChild(cw);
+            var nm=el('div','num',a?afmt(av(a,'prod'))+' '+u:'—'); if(i===1) nm.appendChild(deltaEl(G[0][k]?av(G[0][k],'prod'):null,a?av(a,'prod'):null,false)); r.appendChild(nm); gp.appendChild(r); });
+          if(two){ var a=G[0][k], b=G[1][k], r=el('div','row'); r.appendChild(el('div')); r.appendChild(el('div')); var ind=el('div','ind');
+            [['% emb.','emb',0],['% desc.','ind',1]].forEach(function(q){ var s=el('span',null,q[0]+' '+(a?pf(pctOf(a,q[1])):'—')+' vs '+(b?pf(pctOf(b,q[1])):'—')+' '); s.appendChild(deltaEl(a?pctOf(a,q[1]):null,b?pctOf(b,q[1]):null,true,q[2])); ind.appendChild(s); });
+            r.appendChild(ind); r.appendChild(el('div')); gp.appendChild(r); }
+          box.appendChild(gp); });
+        return box; }
+      function vCards(G,ks,labf){
+        var box=el('div','vc');
+        ks.forEach(function(k){ var a=G[0][k], b=two?G[1][k]:null, c=el('div','gc'), t=el('div','t'), l=labf(k); if(typeof l==='string') t.textContent=l; else t.appendChild(l); c.appendChild(t);
+          var bg=el('div','big',a?afmt(av(a,'prod')):'—'); bg.appendChild(el('small',null,u+' produzidas '+A.label)); if(two) bg.appendChild(deltaEl(a?av(a,'prod'):null,b?av(b,'prod'):null,false)); c.appendChild(bg);
+          var mx=Math.max.apply(null,SF.map(function(x,i){ return G[i][k]?av(G[i][k],'prod'):0; }))||1;
+          SF.forEach(function(x,i){ var g=G[i][k], ln=el('div','ln'+(i?' old':'')); ln.appendChild(el('span',null,x.label)); var tk=el('div','trk'); if(g){ tk.style.width=(av(g,'prod')/mx*100)+'%'; segsF(g).forEach(function(s){ tk.appendChild(s); }); } ln.appendChild(tk); c.appendChild(ln); });
+          var kv=el('div','kv'); kv.appendChild(el('span')); SF.slice(0,2).forEach(function(x){ kv.appendChild(el('span','r',x.label)); }); if(!two) kv.appendChild(el('span')); kv.appendChild(el('span'));
+          [['% embarcado',function(z){ return pf(pctOf(z,'emb')); },function(z){ return pctOf(z,'emb'); },0],['% descarte',function(z){ return pf(pctOf(z,'ind')); },function(z){ return pctOf(z,'ind'); },1],['Estoque ('+u+')',function(z){ return afmt(av(z,'sal')); },null,0]].forEach(function(q){
+            kv.appendChild(el('span',null,q[0])); kv.appendChild(el('b',null,a?q[1](a):'—')); kv.appendChild(el('span','r',two?(b?q[1](b):'—'):'')); 
+            if(two&&q[2]) kv.appendChild(deltaEl(a?q[2](a):null,b?q[2](b):null,true,q[3])); else kv.appendChild(el('span')); });
+          c.appendChild(kv); box.appendChild(c); });
+        return box; }
+      bloco('vCmpOrig','orig','Produção',function(o){ return o.origem; },ORD,function(k){ return tag(k); });
+      bloco('vCmpCls','cls','Classe',function(o){ return o.classe||'—'; },keysBy(function(o){ return o.classe||'—'; }),function(k){ return k; });
+      bloco('vCmpTec','tec','Tecnologia',function(o){ return o.tec; },['I2X','IPRO','CE','Outras'],function(k){ return k; },XT);
+      var q=norm($('cmpBusca').value), kc=keysBy(function(o){ return o.cultivar; }).filter(function(k){ return !q||norm(k).indexOf(q)>=0; });
+      bloco('vCmpCult','cult','Cultivar',function(o){ return o.cultivar; },kc,function(k){ return k; });
+      $('cmpBuscaInfo').textContent=kc.length+' cultivares'+(q?' encontradas':'');
+      // cultivares que mais mudaram
+      var GCc=SF.map(function(x){ return groupL(x.lotes,function(o){ return o.cultivar; }); }), up=$('cmpDivUp'), dn=$('cmpDivDn'); up.textContent=''; dn.textContent='';
+      if(two){ $('cmpDivNote').textContent='volume produzido · '+A.label+' − '+B.label+' · em '+u;
+        var cs=Object.keys(GCc[0]).concat(Object.keys(GCc[1])).filter(function(k,i,arr){ return arr.indexOf(k)===i; }).map(function(k){ var a=GCc[0][k]?av(GCc[0][k],'prod'):0, b=GCc[1][k]?av(GCc[1][k],'prod'):0; return {k:k,a:a,b:b,d:a-b}; });
+        var mxd=Math.max.apply(null,cs.map(function(c){ return Math.abs(c.d); }))||1;
+        function rowD(c,box){ var r=el('div','r'), n=el('div'); n.appendChild(document.createTextNode(c.k+' ')); n.appendChild(el('small',null,afmt(c.b)+' → '+afmt(c.a))); r.appendChild(n);
+          var bw=el('div','bw'), i=el('i'); i.style.width=(Math.abs(c.d)/mxd*100)+'%'; i.style.background=c.d>0?'var(--c-emb)':'var(--c-ind)'; bw.appendChild(i); r.appendChild(bw);
+          r.appendChild(el('div','n',(c.d>0?'+':'')+afmt(c.d))); box.appendChild(r); }
+        cs.slice().sort(function(x,y){ return y.d-x.d; }).filter(function(c){ return c.d>0.5; }).slice(0,10).forEach(function(c){ rowD(c,up); });
+        cs.slice().sort(function(x,y){ return x.d-y.d; }).filter(function(c){ return c.d<-0.5; }).slice(0,10).forEach(function(c){ rowD(c,dn); }); }
+    }).catch(function(e){ $('cmpNote').textContent='Não consegui carregar as safras anteriores ('+(e&&e.message||e)+').'; });
+  }
+  $('cmpBusca').addEventListener('input',function(){ renderComp(); });
+  var CMPDEF={orig:'cards',tec:'cards',cls:'tab',cult:'tab'};
+  function cmpModo(b){ try{ var v=localStorage.getItem('dms-cmp-'+b); if(v) return v; }catch(e){} return CMPDEF[b]; }
+  document.querySelectorAll('.cmpseg').forEach(function(sg){ sg.addEventListener('click',function(e){ var bt=e.target.closest('button'); if(!bt) return; try{ localStorage.setItem('dms-cmp-'+sg.dataset.b,bt.dataset.v); }catch(x){} renderComp(); }); });
 
   // ---------- tema claro / escuro ----------
   function aplicarTema(t){
