@@ -1833,7 +1833,7 @@ if (typeof module !== 'undefined') module.exports = DMS;
       var SF=[cur].concat(S.safras.map(function(sf,i){ return {label:sf.label,lotes:Ls[i].filter(okG),sub:'planilha final da safra'}; }));
       SF.forEach(function(x){ x.a=aggL(x.lotes); });
       var two=SF.length>1, A=SF[0], B=SF[1], u=uName();
-      $('cmpNote').textContent='Panorama da safra '+A.label+' (em andamento, posição de '+fmtDate(S.cur.carga.dataExtracao)+')'+(two?' comparado com a safra '+SF.slice(1).map(function(x){ return x.label; }).join(', ')+' (planilha final)':'')+' · valores em '+u+'.';
+      $('cmpNote').textContent='Panorama da safra '+A.label+' (em andamento, posição de '+fmtDate(S.cur.carga.dataExtracao)+')'+(two?' comparado com a safra '+SF.slice(1).map(function(x){ return x.label; }).join(', ')+' (planilha final)':'')+' · valores em '+u+(/\.$/.test(u)?'':'.');
       $('cmpObs').textContent='Os filtros do topo (produção, finalidade, embalagem e unidade) valem para todas as safras. Variação = safra '+A.label+(two?' em relação à '+B.label:'')+'; para descarte, queda aparece em verde. Como a safra atual ainda está em andamento, embarque, descarte e estoque ainda vão mudar.';
       // cartões
       var K=[['Produzido na safra','prod',null,function(x){ return NF0.format(x.a.n)+' lotes · '+x.a.nc+' cultivares'; }],
